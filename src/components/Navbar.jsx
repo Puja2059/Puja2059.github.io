@@ -28,7 +28,8 @@ export const Navbar = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -71,7 +72,7 @@ export const Navbar = () => {
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden xl:flex items-center gap-1 xl:gap-2">
             {navLinks.map((link) => (
               <a
                 key={link.id}
@@ -118,7 +119,7 @@ export const Navbar = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2">
             <a
               href={`${import.meta.env.BASE_URL}Puja_Bhatt_Resume.pdf`}
               download="Puja_Bhatt_Cybersecurity_Resume.pdf"
@@ -142,7 +143,7 @@ export const Navbar = () => {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="lg:hidden border-b border-slate-800 bg-[#0b101c]/98 backdrop-blur-xl px-4 pt-3 pb-5 space-y-1 animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="xl:hidden border-b border-slate-800 bg-[#0b101c]/98 backdrop-blur-xl px-4 pt-3 pb-5 space-y-1">
           <div className="px-2 py-1 text-[11px] font-mono text-slate-400 uppercase tracking-wider flex items-center justify-between border-b border-slate-800/80 mb-2">
             <span>Navigation Menu</span>
             <span className="text-emerald-400">● Telemetry Ready</span>

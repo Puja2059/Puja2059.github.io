@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, CheckCircle2 } from 'lucide-react';
+import { BookOpen, CheckCircle2, ExternalLink } from 'lucide-react';
 import { trainingModules } from '../data/training';
 
 export const Training = () => {
@@ -58,7 +58,7 @@ export const Training = () => {
                 {/* Topics */}
                 <div className="pt-2">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block mb-1.5">
-                    Topics Mastered:
+                    Topics Covered:
                   </span>
                   <div className="flex flex-wrap gap-1">
                     {item.topics.map((topic, tIdx) => (
@@ -78,7 +78,17 @@ export const Training = () => {
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   Module Completed
                 </span>
-                <span className="text-slate-400">Self-Paced Lab</span>
+                {item.url && (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors"
+                  >
+                    <span>View room</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
               </div>
             </div>
           ))}

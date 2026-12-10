@@ -3,7 +3,8 @@ import {
   Calendar, 
   MapPin, 
   CheckCircle2, 
-  Shield 
+  Shield,
+  ExternalLink 
 } from 'lucide-react';
 import { experiences } from '../data/experience';
 
@@ -16,13 +17,13 @@ export const Experience = () => {
         <div className="text-left space-y-2 mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded text-xs font-mono bg-cyan-950/60 text-cyan-400 border border-cyan-800/50">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-            SECTION: EXPERIENCE_&_TRAINING_ROLES
+            SECTION: VIRTUAL_EXPERIENCE
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight font-sans">
-            Practical Security Experience
+            Virtual Experience &amp; Simulations
           </h2>
           <p className="text-slate-400 font-mono text-sm max-w-3xl">
-            Structured trainee programs and defensive security monitoring roles preparing for operational SOC environments.
+            Virtual, simulation-based trainee programs focused on SOC analyst workflows.
           </p>
         </div>
 
@@ -57,9 +58,22 @@ export const Experience = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-xs font-mono text-slate-400 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">
-                  <Calendar className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>{exp.period}</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex items-center gap-1.5 text-xs font-mono text-slate-400 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">
+                    <Calendar className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>{exp.period}</span>
+                  </div>
+                  {exp.credentialUrl && (
+                    <a
+                      href={exp.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 hover:text-cyan-300 bg-cyan-950/50 px-3 py-1.5 rounded-lg border border-cyan-800/50 transition-colors"
+                    >
+                      <span>View certificate</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
 

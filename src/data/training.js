@@ -1,3 +1,5 @@
+// TODO(puja): add public TryHackMe room/profile URLs as a "url" field on each module
+
 export const trainingModules = [
   {
     id: "thm-security-principles",

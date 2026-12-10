@@ -20,17 +20,17 @@ export const Hero = () => {
     wazuh: {
       name: 'Wazuh SIEM Rule',
       badge: 'Detection Rule XML',
-      content: `<!-- Lab Telemetry: Wazuh Custom Rule (local_rules.xml) -->
+      content: `<!-- Lab: Wazuh custom rule (local_rules.xml) -->
 <group name="windows,authentication_failures,">
   <rule id="100100" level="10" frequency="5" timeframe="60">
-    <if_matched_sid>60122</if_matched_sid> <!-- Windows Event ID 4625 -->
+    <if_matched_sid>60122</if_matched_sid> <!-- Windows 4625 base rule -->
     <same_source_ip />
-    <description>Alert: Multiple Failed Windows Logins (Brute Force)</description>
+    <description>Multiple failed Windows logons from one source (possible brute force)</description>
     <mitre><id>T1110.001</id></mitre>
   </rule>
 </group>
-[EVENT] TargetUserName: Administrator | Source: 192.168.1.105
-[STATUS] Rule 100100 fired -> Level 10 Incident Logged`
+[EVENT] 4625 | TargetUserName: Administrator | LogonType: 3 | Source: 192.168.1.105
+[STATUS] Rule 100100 fired -> Level 10 alert in Wazuh dashboard`
     },
     sniffer: {
       name: 'Packet Dissector',
@@ -42,18 +42,20 @@ export const Hero = () => {
     192.168.1.105:54122 -> 192.168.1.1:80
 [+] TCP Segment:
     Flags: [ SYN ] (0x002) | Seq: 104829104 | Window: 64240
-    [ANALYSIS] Inbound connection attempt / SYN scan detected`
+    [ANALYSIS] First packet of a TCP handshake to port 80 (connection initiation).
+    One SYN is normal; many SYNs to different ports in a short window would indicate a port scan.`
     },
     authlog: {
       name: 'Linux auth.log',
       badge: 'PAM Host Forensics',
       content: `[RAW /var/log/auth.log]
-Sep 18 10:14:02 kali sshd[24810]: Failed password for invalid user admin
-Sep 18 10:14:05 kali sshd[24814]: Failed password for invalid user admin
-Sep 18 10:15:22 kali sudo: student : USER=root ; COMMAND=/bin/cat /etc/shadow
-[FORENSIC CORRELATION]
-Initial SSH authentication rejection followed by local privilege escalation.
-Risk Level: Elevated | Subsystem: Linux PAM`
+Sep 18 10:14:02 kali sshd[24810]: Failed password for invalid user admin from 192.168.1.105 port 49210 ssh2
+Sep 18 10:14:05 kali sshd[24814]: Failed password for invalid user admin from 192.168.1.105 port 49214 ssh2
+Sep 18 10:15:22 kali sudo:   student : TTY=pts/1 ; PWD=/home/student ; USER=root ; COMMAND=/bin/cat /etc/shadow
+[ANALYSIS]
+Repeated SSH failures for a non-existent user from one source: possible password guessing.
+Separate event: "student" used sudo to read /etc/shadow. Sudo use is permitted but sensitive.
+No successful login is shown here, so a link between the two events is unproven.`
     }
   };
 
@@ -88,7 +90,7 @@ Risk Level: Elevated | Subsystem: Linux PAM`
 
             {/* Supporting text - strictly accurate as requested */}
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-sans">
-              Computer Engineering student building practical experience in <span className="text-white font-medium">security monitoring</span>, <span className="text-white font-medium">network analysis</span>, <span className="text-white font-medium">log investigation</span>, and <span className="text-white font-medium">web security</span>.
+              Computer Engineering student who writes <span className="text-white font-medium">Wazuh detection rules</span>, dissects <span className="text-white font-medium">packet captures</span>, and investigates <span className="text-white font-medium">Linux authentication logs</span> in hands-on labs.
             </p>
 
             {/* Core Competency Highlights */}
@@ -140,9 +142,13 @@ Risk Level: Elevated | Subsystem: Linux PAM`
               </a>
             </div>
 
+            <p className="text-xs font-mono text-slate-300">
+              Seeking SOC analyst internship / entry-level roles.
+            </p>
+
             {/* Social / External Proof Links */}
             <div className="flex items-center gap-4 pt-2 text-xs font-mono text-slate-400">
-              <span className="text-slate-400">Verified Profiles:</span>
+              <span className="text-slate-400">Find me on:</span>
               <a
                 href={personalInfo.github}
                 target="_blank"
@@ -193,10 +199,19 @@ Risk Level: Elevated | Subsystem: Linux PAM`
               </div>
 
               {/* Console Tabs */}
-              <div className="flex border-b border-slate-800 bg-slate-950/60 text-xs font-mono">
+              <div
+                role="tablist"
+                aria-label="Lab artifacts"
+                className="flex border-b border-slate-800 bg-slate-950/60 text-xs font-mono"
+              >
                 {Object.entries(telemetryTabs).map(([key, tab]) => (
                   <button
                     key={key}
+                    type="button"
+                    role="tab"
+                    id={`tab-${key}`}
+                    aria-selected={activeTab === key}
+                    aria-controls="telemetry-panel"
                     onClick={() => setActiveTab(key)}
                     className={`flex-1 py-2 px-3 text-center border-r border-slate-800/80 last:border-r-0 transition-colors cursor-pointer ${
                       activeTab === key
@@ -210,7 +225,12 @@ Risk Level: Elevated | Subsystem: Linux PAM`
               </div>
 
               {/* Console Body */}
-              <div className="p-4 bg-[#090e1a] font-mono text-xs text-slate-300 leading-relaxed overflow-x-auto min-h-[220px]">
+              <div
+                role="tabpanel"
+                id="telemetry-panel"
+                aria-labelledby={`tab-${activeTab}`}
+                className="p-4 bg-[#090e1a] font-mono text-xs text-slate-300 leading-relaxed overflow-x-auto min-h-[220px]"
+              >
                 <div className="flex items-center justify-between text-[10px] text-slate-400 border-b border-slate-800/60 pb-1.5 mb-2.5">
                   <span>TELEMETRY ARTIFACT</span>
                   <span className="text-amber-400/90">[{telemetryTabs[activeTab].badge}]</span>
@@ -227,22 +247,6 @@ Risk Level: Elevated | Subsystem: Linux PAM`
                   Controlled Lab Environment
                 </span>
                 <span className="text-slate-400">Example / Lab Data</span>
-              </div>
-            </div>
-
-            {/* Quick telemetry metrics */}
-            <div className="grid grid-cols-3 gap-2 mt-3 text-left">
-              <div className="bg-slate-900/70 border border-slate-800/80 p-2.5 rounded-lg">
-                <div className="text-[10px] font-mono text-slate-400 uppercase">Primary Focus</div>
-                <div className="text-xs font-mono text-cyan-400 font-medium mt-0.5">SOC & Detection</div>
-              </div>
-              <div className="bg-slate-900/70 border border-slate-800/80 p-2.5 rounded-lg">
-                <div className="text-[10px] font-mono text-slate-400 uppercase">Hands-on Labs</div>
-                <div className="text-xs font-mono text-white font-medium mt-0.5">Wazuh & Linux</div>
-              </div>
-              <div className="bg-slate-900/70 border border-slate-800/80 p-2.5 rounded-lg">
-                <div className="text-[10px] font-mono text-slate-400 uppercase">Network</div>
-                <div className="text-xs font-mono text-slate-300 font-medium mt-0.5">Packets & VLANs</div>
               </div>
             </div>
 

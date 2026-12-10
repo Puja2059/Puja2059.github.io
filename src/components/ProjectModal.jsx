@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { 
   X, 
   ExternalLink, 
@@ -10,7 +10,10 @@ import {
 import { Github } from './Icons';
 
 export const ProjectModal = ({ project, onClose }) => {
+  const closeRef = useRef(null);
+
   useEffect(() => {
+    closeRef.current?.focus();
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
@@ -25,7 +28,10 @@ export const ProjectModal = ({ project, onClose }) => {
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-6 bg-black/80 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 md:p-6 bg-black/80 backdrop-blur-md overflow-y-auto"
+      onClick={onClose}
+    >
       <div 
         className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#0b101c] border border-slate-700/80 rounded-2xl shadow-2xl shadow-cyan-950/20 text-left overflow-hidden"
         onClick={(e) => e.stopPropagation()}
@@ -49,6 +55,7 @@ export const ProjectModal = ({ project, onClose }) => {
             </div>
           </div>
           <button
+            ref={closeRef}
             onClick={onClose}
             className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer"
             aria-label="Close project modal"
@@ -91,7 +98,7 @@ export const ProjectModal = ({ project, onClose }) => {
             <div className="bg-[#090e1a] border border-slate-800/90 rounded-xl p-4 sm:p-5">
               <div className="text-xs font-mono text-slate-400 mb-3 flex items-center justify-between">
                 <span>EXECUTION & DATA FLOW PIPELINE</span>
-                <span className="text-cyan-400 text-[10px]">VERIFIED IN LAB</span>
+                <span className="text-cyan-400 text-[10px]">LAB-TESTED</span>
               </div>
               <div className="space-y-3">
                 {project.architectureFlow.map((item, idx) => (
@@ -218,6 +225,7 @@ export const ProjectModal = ({ project, onClose }) => {
         <div className="px-5 sm:px-7 py-3 bg-[#080d18] border-t border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400 shrink-0">
           <span>Project Investigation Dossier</span>
           <button
+            ref={closeRef}
             onClick={onClose}
             className="text-cyan-400 hover:text-cyan-300 cursor-pointer"
           >

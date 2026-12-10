@@ -1,13 +1,15 @@
+// TODO(puja): add credentialUrl (certificate/verification link) if one exists
+
 export const experiences = [
   {
     id: "virtual-soc-trainee",
     role: "Virtual SOC Analyst Trainee",
     organization: "TechBiz Academy",
-    period: "Aug 2026 – Sept 2026",
+    period: "Aug 2026 – Sep 2026",
     location: "Remote",
     type: "Trainee Program",
     summary:
-      "Completed hands-on practical training focusing on defensive security operations, alert analysis, endpoint and network telemetry monitoring, and structured incident reporting.",
+      "Completed a virtual, simulation-based trainee program focused on defensive security operations: alert analysis, endpoint and network telemetry monitoring, and structured incident reporting.",
     keyResponsibilities: [
       "Monitored endpoint and network telemetry across simulated enterprise environments.",
       "Investigated unauthorized access attempts and suspicious host events.",

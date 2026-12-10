@@ -12,7 +12,7 @@ export const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeFilter, setActiveFilter] = useState('ALL');
 
-  const categories = ['ALL', 'Security Operations & SIEM', 'Web Security & Vulnerability Assessment', 'Log Analysis & Host Forensics', 'Network Security & Packet Analysis', 'Network Defense & Infrastructure'];
+  const categories = ['ALL', ...new Set(projects.map(p => p.category))];
 
   const filteredProjects = activeFilter === 'ALL' 
     ? projects 
@@ -41,6 +41,7 @@ export const Projects = () => {
           {categories.map((cat) => (
             <button
               key={cat}
+              aria-pressed={activeFilter === cat}
               onClick={() => setActiveFilter(cat)}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
                 activeFilter === cat
@@ -76,7 +77,7 @@ export const Projects = () => {
                     </span>
                   </div>
                   <span className="text-xs font-mono text-slate-400">
-                    ID: {project.id}
+                    PROJECT {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
 

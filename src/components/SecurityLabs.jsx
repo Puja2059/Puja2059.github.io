@@ -6,7 +6,8 @@ import {
   Cpu, 
   Radio, 
   Layers, 
-  Eye 
+  Eye,
+  ExternalLink 
 } from 'lucide-react';
 import { handsOnLabs } from '../data/labs';
 
@@ -101,6 +102,19 @@ export const SecurityLabs = () => {
                       </span>
                     ))}
                   </div>
+                  {lab.link && (
+                    <div className="mt-3 pt-2.5 border-t border-slate-800/60">
+                      <a
+                        href={lab.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition-colors"
+                      >
+                        <span>View evidence</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  )}
                 </div>
 
               </div>

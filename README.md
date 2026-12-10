@@ -90,19 +90,19 @@ To customize or update information in the future without touching the layout cod
 
 | What to Update | File to Edit |
 |---|---|
-| Bio, Location, Social Links, Journey Timeline | [`src/data/profile.js`](file:///c:/Users/asus/Documents/Puja2059.github.io/src/data/profile.js) |
-| Core Projects, Architecture, Code/Lab Snippets | [`src/data/projects.js`](file:///c:/Users/asus/Documents/Puja2059.github.io/src/data/projects.js) |
-| Hands-on Labs & CTF/Sandbox Drills | [`src/data/labs.js`](file:///c:/Users/asus/Documents/Puja2059.github.io/src/data/labs.js) |
-| Trainee Programs & Work Experience | [`src/data/experience.js`](file:///c:/Users/asus/Documents/Puja2059.github.io/src/data/experience.js) |
-| Technical Skills by Category | [`src/data/skills.js`](file:///c:/Users/asus/Documents/Puja2059.github.io/src/data/skills.js) |
-| Training Modules (TryHackMe, etc.) | [`src/data/training.js`](file:///c:/Users/asus/Documents/Puja2059.github.io/src/data/training.js) |
+| Bio, Location, Social Links, Journey Timeline | [`src/data/profile.js`](src/data/profile.js) |
+| Core Projects, Architecture, Code/Lab Snippets | [`src/data/projects.js`](src/data/projects.js) |
+| Hands-on Labs & CTF/Sandbox Drills | [`src/data/labs.js`](src/data/labs.js) |
+| Trainee Programs & Work Experience | [`src/data/experience.js`](src/data/experience.js) |
+| Technical Skills by Category | [`src/data/skills.js`](src/data/skills.js) |
+| Training Modules (TryHackMe, etc.) | [`src/data/training.js`](src/data/training.js) |
 
 ---
 
 ## 🚀 GitHub Pages Deployment
 
 The repository is configured for automatic deployment via GitHub Actions:
-- Whenever you push code to `main` or `master`, the workflow defined in [`.github/workflows/deploy.yml`](file:///c:/Users/asus/Documents/Puja2059.github.io/.github/workflows/deploy.yml) automatically builds the production bundle and deploys it to `https://puja2059.github.io/`.
+- Whenever you push code to `main` or `master`, the workflow defined in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) automatically builds the production bundle and deploys it to `https://puja2059.github.io/`.
 - In your GitHub repository settings under **Settings → Pages**, ensure the source is set to **GitHub Actions**.
 
 ---

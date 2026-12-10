@@ -21,10 +21,14 @@ export const Contact = () => {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard API may be unavailable or denied
+    }
   };
 
   const handleSubmit = (e) => {
@@ -113,7 +117,7 @@ export const Contact = () => {
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-5 rounded-2xl bg-[#0d1322] border border-slate-800 hover:border-sky-500/60 transition-all flex items-center justify-between group block"
+              className="p-5 rounded-2xl bg-[#0d1322] border border-slate-800 hover:border-sky-500/60 transition-all flex items-center justify-between group"
             >
               <div className="flex items-center gap-3.5">
                 <div className="w-9 h-9 rounded-lg bg-sky-950/80 border border-sky-800/60 flex items-center justify-center text-sky-400">
@@ -136,7 +140,7 @@ export const Contact = () => {
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-5 rounded-2xl bg-[#0d1322] border border-slate-800 hover:border-slate-600 transition-all flex items-center justify-between group block"
+              className="p-5 rounded-2xl bg-[#0d1322] border border-slate-800 hover:border-slate-600 transition-all flex items-center justify-between group"
             >
               <div className="flex items-center gap-3.5">
                 <div className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-200">
@@ -161,7 +165,7 @@ export const Contact = () => {
                 <span>LOCATION: {personalInfo.location}</span>
               </div>
               <div className="text-slate-400 text-[11px] pl-6 font-sans">
-                Affiliated with Far Western University, Nepal. Available for remote internships or localized opportunities.
+                Available for remote internships or on-site opportunities in Nepal.
               </div>
             </div>
 
@@ -177,7 +181,7 @@ export const Contact = () => {
                   Send a Direct Message
                 </h3>
                 <p className="text-xs text-slate-400 font-mono mt-1">
-                  Submitting directly formats an email to bhattpuja2059@gmail.com without intermediary servers.
+                  Opens your email app with the message to {personalInfo.email} pre-filled. If nothing opens, copy my address from the left.
                 </p>
               </div>
 
@@ -246,11 +250,7 @@ export const Contact = () => {
                 </div>
 
                 {/* Submit action */}
-                <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
-                  <div className="text-[11px] font-mono text-slate-400">
-                    
-                  </div>
-
+                <div className="pt-2 flex flex-wrap items-center justify-end gap-3">
                   <button
                     type="submit"
                     className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs font-mono font-semibold bg-cyan-500 text-slate-950 hover:bg-cyan-400 transition-all shadow-[0_0_15px_rgba(6,182,212,0.3)] cursor-pointer"
@@ -262,7 +262,7 @@ export const Contact = () => {
 
                 {submitted && (
                   <div className="p-3 rounded-lg bg-emerald-950/70 border border-emerald-500/40 text-xs font-mono text-emerald-300">
-                    Your email client should have opened with the drafted message. Alternatively, write directly to <strong>{personalInfo.email}</strong>.
+                    If your email app did not open, write to <strong>{personalInfo.email}</strong>.
                   </div>
                 )}
 

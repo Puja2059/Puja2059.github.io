@@ -65,7 +65,7 @@ export const About = () => {
                   <ArrowRight className="w-3.5 h-3.5 text-cyan-400" />
                   <span className="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">Network Security</span>
                   <ArrowRight className="w-3.5 h-3.5 text-cyan-400" />
-                  <span className="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">AI Security</span>
+                  <span className="px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-800">AI Security (future)</span>
                 </div>
               </div>
             </div>
@@ -74,7 +74,7 @@ export const About = () => {
             <div className="bg-[#0d1322]/80 border border-slate-800/90 rounded-xl p-6">
               <h4 className="text-sm font-mono text-white uppercase tracking-wider mb-3 flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-cyan-400" />
-                How I Became Interested in Cybersecurity
+                What Draws Me to Security Work
               </h4>
               <ul className="space-y-2.5 text-sm text-slate-300 font-sans">
                 <li className="flex items-start gap-2.5">

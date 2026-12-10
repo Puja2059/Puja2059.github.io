@@ -28,8 +28,8 @@ export const projects = [
 
     whatIImplemented: [
       "Configured Wazuh Manager and established agent communication over encrypted channel.",
-      "Configured the Windows agent ossec.conf to ingest the Microsoft-Windows-Security-Auditing event channel.",
-      "Simulated iterative authentication failures against local accounts to generate telemetry.",
+      "Configured the Windows agent's ossec.conf to collect the Windows Security event channel (eventchannel log format).",
+      "Simulated repeated failed logons against the Windows 10 endpoint to generate telemetry.",
       "Analyzed Windows Security Event ID 4625 fields (LogonType, FailureReason, TargetUserName, WorkstationName).",
       "Authored a custom Wazuh XML detection rule to correlate multiple failed logons occurring within a 60-second window.",
       "Configured alert escalation and verified that single failures remained low-priority while burst failures triggered Level 10 alerts.",
@@ -39,6 +39,7 @@ export const projects = [
     securityRelevance:
       "Authentication attacks such as password spraying and brute-forcing are among the most common initial access vectors in enterprise environments. Understanding how SIEM agents collect endpoint events and how rule thresholds differentiate accidental user typos from automated attacks is fundamental for SOC triage.",
 
+    // TODO(puja): confirm failures were network logons (Type 3). If you used local interactive logons (Type 2), restore LogonType 2 and replace <same_source_ip /> with <same_field>win.eventdata.targetUserName</same_field> in the rule. Also create a dedicated GitHub repo for this lab (local_rules.xml, ossec.conf snippet, screenshots, alert write-up) and update github/githubLabel.
     sampleLabData: {
       title: "Example / Lab Data: Custom Wazuh Detection Rule & Event Telemetry",
       type: "xml-log",
@@ -47,7 +48,7 @@ export const projects = [
   <rule id="100100" level="10" frequency="5" timeframe="60">
     <if_matched_sid>60122</if_matched_sid> <!-- Base Windows Event ID 4625 rule -->
     <same_source_ip />
-    <description>SOC Alert: Multiple Failed Windows Logins (Possible Brute-Force)</description>
+    <description>Multiple failed Windows logons from one source (possible brute force)</description>
     <mitre>
       <id>T1110.001</id>
     </mitre>
@@ -55,10 +56,11 @@ export const projects = [
 </group>
 
 [LAB EVENT SAMPLE - Windows Event ID 4625]
-TimeCreated : 2026-09-12 14:22:08
+TimeCreated: 2026-09-12 14:22:08
 TargetUserName: Administrator
 WorkstationName: WIN10-VICTIM
-LogonType: 2 (Interactive)
+LogonType: 3 (Network)
+IpAddress: 192.168.1.105
 Status: 0xC000006D (STATUS_LOGON_FAILURE)
 SubStatus: 0xC000006A (STATUS_WRONG_PASSWORD)
 Rule Match: Rule 100100 fired (Level 10) -> Alert sent to Wazuh Dashboard`
@@ -88,8 +90,9 @@ Rule Match: Rule 100100 fired (Level 10) -> Alert sent to Wazuh Dashboard`
     problemObjective:
       "Web applications frequently suffer from misconfigured security headers, legacy SSL/TLS ciphers, and unpatched web vulnerabilities. The objective was to build an automated assessment platform that orchestrates multiple audit routines without blocking user requests, normalizes findings, and maps them to actionable remediation guidance.",
 
+    // TODO(puja): confirm database (technologies list says Sqlite3)
     environmentArchitecture:
-      "Modular Python architecture featuring a Flask/Streamlit interface, asynchronous Celery task workers backed by Redis, OWASP ZAP automated scanner daemon, MySQL database for scan persistence, and ChromaDB/BM25 for security knowledge retrieval.",
+      "Modular Python architecture featuring a Flask/Streamlit interface, asynchronous Celery task workers backed by Redis, OWASP ZAP automated scanner daemon, SQLite database for scan persistence, and ChromaDB/BM25 for security knowledge retrieval.",
 
     architectureFlow: [
       { step: "Web Application Target", detail: "Target URL submitted for defensive security audit" },
@@ -99,7 +102,7 @@ Rule Match: Rule 100100 fired (Level 10) -> Alert sent to Wazuh Dashboard`
       { step: "Celery + Redis", detail: "Distributed queue managing long-running security scan jobs" },
       { step: "Finding Processing", detail: "Deduplication, severity categorization, and normalization" },
       { step: "ChromaDB / BM25", detail: "Retrieval of remediation documentation and security standards" },
-      { step: "Security / Compliance Report", detail: "Generated structured report outlining findings and fixes" }
+      { step: "Assessment Report", detail: "Generated structured report outlining findings and fixes" }
     ],
 
     whatIImplemented: [
@@ -107,15 +110,17 @@ Rule Match: Rule 100100 fired (Level 10) -> Alert sent to Wazuh Dashboard`
       "Implemented HTTP response header validation (Content-Security-Policy, Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options).",
       "Integrated OWASP ZAP via its Python API client for passive and active web vulnerability scanning.",
       "Decoupled scan execution from web interface using Celery workers backed by a Redis message broker.",
-      "Normalized raw scan findings into standardized JSON structures with CVSS-aligned severity ratings.",
+      // TODO(puja): restore "CVSS-aligned" only if you actually compute CVSS scores
+      "Normalized raw scan findings into standardized JSON structures with High/Medium/Low severity ratings.",
       "Integrated ChromaDB vector store and BM25 search to retrieve context-aware security remediation guidance.",
-      "Mapped detected weaknesses to compliance baselines (OWASP Top 10 web vulnerabilities).",
+      "Mapped findings to OWASP Top 10 (2021) categories.",
       "Generated structured markdown and HTML vulnerability assessment reports."
     ],
 
     securityRelevance:
       "Vulnerability assessment is a foundational practice in proactive cybersecurity. Understanding how automated scanners interact with web servers, how headers mitigate browser-side attacks (such as clickjacking and MIME-sniffing), and how to properly document findings helps bridge the gap between discovery and remediation.",
 
+    // TODO(puja): replace this sample with real output printed by your tool. testphp.vulnweb.com is a deliberately vulnerable public test site and may not serve HTTPS, so verify the tls_audit block is realistic.
     sampleLabData: {
       title: "Example / Lab Data: Scanner Audit Telemetry & Header Evaluation",
       type: "json-log",
@@ -153,7 +158,7 @@ Rule Match: Rule 100100 fired (Level 10) -> Alert sent to Wazuh Dashboard`
     id: "juice-shop-pentest",
     title: "OWASP Juice Shop – Web Application Penetration Test",
     shortDescription:
-      "Conducted an authorized end-to-end penetration test against OWASP Juice Shop in an isolated Kali Linux and Docker lab, confirming 4 vulnerabilities across OWASP Top 10 categories including SQL Injection auth bypass, DOM-based XSS, IDOR, and security misconfigurations.",
+      "Performed a self-hosted lab penetration test against OWASP Juice Shop (an intentionally vulnerable training app) in an isolated Kali Linux and Docker environment, confirming 4 findings across OWASP Top 10 categories: SQL injection auth bypass, DOM-based XSS, IDOR, and security misconfigurations.",
     category: "Web Security & Vulnerability Assessment",
     status: "Completed Lab",
     github: "https://github.com/Puja2059/juice-shop-pentest",
@@ -176,7 +181,7 @@ Rule Match: Rule 100100 fired (Level 10) -> Alert sent to Wazuh Dashboard`
     ],
 
     whatIImplemented: [
-      "Defined formal engagement scope, in-scope REST APIs (/rest/ and /api/), and rules of engagement against a self-hosted Docker instance.",
+      "Defined lab scope, in-scope REST APIs (/rest/ and /api/), and rules of engagement against a self-hosted Docker instance.",
       "Conducted port/service reconnaissance with Nmap (-sV -p 3000) and mapped application endpoints using Burp Suite Community and OWASP ZAP.",
       "Exploited Critical SQL Injection in POST /rest/user/login using `' OR 1=1--` to bypass authentication and obtain a valid JWT for `admin@juice-sh.op`.",
       "Confirmed High-severity DOM-Based XSS in the Angular search feature (`#/search?q=`) using an `<iframe src=\"javascript:alert(...)\">` payload executed client-side.",
@@ -239,17 +244,17 @@ Unauthenticated Endpoints: GET /rest/admin/application-version, /rest/admin/appl
       { step: "Log Parsing", detail: "Bash, grep, and regex patterns isolate targeted authentication events" },
       { step: "Event Extraction", detail: "Extraction of timestamps, UID/EUID, process ID, source IP, and target username" },
       { step: "Timeline Reconstruction", detail: "Chronological sequencing of authentication failures and escalations" },
-      { step: "Security Interpretation", detail: "Determination of attack intent (e.g., brute force vs privilege abuse)" }
+      { step: "Security Interpretation", detail: "Separating suspicious activity from benign administration and noting what the evidence does and does not prove" }
     ],
 
     whatIImplemented: [
       "Simulated controlled unauthorized access events, including multiple failed SSH logins and bad sudo password entries.",
-      "Monitored and examined `/var/log/auth.log` and `/var/log/secure` in real time using `tail -f` and `journalctl`.",
+      "Monitored and examined `/var/log/auth.log` in real time using `tail -f` and `journalctl`.",
       "Analyzed Pluggable Authentication Module (PAM) messages, noting the transition from pam_unix failure to authentication rejection.",
       "Constructed Bash scripts using regular expressions, grep, awk, and sed to parse out high-value forensic attributes.",
-      "Extracted UID and EUID (effective user ID) transitions during `sudo` and `su` commands to verify privilege escalation.",
+      "Extracted UID and EUID (effective user ID) transitions during `sudo` and `su` commands to track privilege use.",
       "Filtered out benign administrative noise from anomalous repetitive login attempts.",
-      "Reconstructed an end-to-end incident timeline showing initial failed attempts leading to a privilege escalation attempt."
+      "Reconstructed a chronological timeline of the failed SSH attempts and the later sudo command, documenting what the logs prove and what they do not."
     ],
 
     securityRelevance:
@@ -265,9 +270,12 @@ Sep 18 10:14:09 kali sshd[24819]: Failed password for user student from 192.168.
 Sep 18 10:15:22 kali sudo:   student : TTY=pts/1 ; PWD=/home/student ; USER=root ; COMMAND=/bin/cat /etc/shadow
 
 [FORENSIC EXTRACTION & INTERPRETATION]
-[10:14:02 - 10:14:09] 3x Failed SSH Logins from Source: 192.168.1.105 (Target accounts: admin, student)
-[10:15:22] Critical Privilege Event: User 'student' invoked sudo to read sensitive file (/etc/shadow)
-Forensic Finding: External reconnaissance / brute-force followed by internal unauthorized privilege abuse.`
+[10:14:02 - 10:14:09] 3 failed SSH logins from 192.168.1.105 (accounts tried: admin [invalid user], student)
+  -> Pattern consistent with password guessing: one source, multiple usernames, seconds apart.
+[10:15:22] User 'student' used sudo to read /etc/shadow (sensitive file, sudo-authorized).
+Assessment: Failed logins suggest guessing; the sudo use is a separate event. No successful SSH login
+appears in this excerpt, so the two events cannot be linked without more logs.
+Next step: search auth.log for 'Accepted' entries from 192.168.1.105 and review the student session history.`
     },
 
     whatILearned: [
@@ -289,6 +297,7 @@ Forensic Finding: External reconnaissance / brute-force followed by internal una
     status: "Completed Project",
     github: "https://github.com/Puja2059/Basic-Network-Sniffer",
     githubLabel: "Puja2059/Basic-Network-Sniffer",
+    // TODO(puja): confirm whether Scapy is actually used; if not, remove it from technologies and environmentArchitecture
     technologies: ["Python", "Raw Sockets", "Scapy", "TCP/IP", "UDP", "ICMP", "Ethernet 802.3"],
 
     problemObjective:
@@ -331,7 +340,7 @@ Forensic Finding: External reconnaissance / brute-force followed by internal una
         [+] TCP Segment:
             Source Port: 54122  ->  Destination Port: 80 (HTTP)
             Sequence: 104829104, Acknowledgment: 0
-            Flags: [ SYN ] (Flag value: 0x002) - Possible connection initiation / scan
+            Flags: [ SYN ] (Flag value: 0x002) - Connection initiation (a single SYN is not a scan)
             Payload Data (0 bytes - Handshake Packet)`
     },
 
@@ -374,7 +383,7 @@ Forensic Finding: External reconnaissance / brute-force followed by internal una
       "Configured 802.1Q trunk links between switches with dedicated native VLANs for security hardening.",
       "Configured Router-on-a-Stick with dot1q subinterfaces to serve as default gateways for each VLAN.",
       "Configured Layer-2 Port Security on access ports: set maximum MAC addresses to 1, enabled sticky MAC learning, and set violation mode to `shutdown`.",
-      "Implemented Extended Access Control Lists (ACLs) to block untrusted guest subnets from reaching internal servers while permitting outbound web access.",
+      "Implemented Extended Access Control Lists (ACLs) to block the Guest VLAN from reaching internal VLANs while permitting outbound DNS and web access.",
       "Applied Standard ACLs to restrict administrative VTY (Telnet/SSH) access exclusively to the management VLAN subnet.",
       "Executed testing procedures: validated that VLAN separation prevented broadcast spills and verified ACL blocks using simulated ping and HTTP requests."
     ],
@@ -382,10 +391,11 @@ Forensic Finding: External reconnaissance / brute-force followed by internal una
     securityRelevance:
       "Network segmentation is a foundational security control required by major security frameworks (NIST, CIS). Restricting lateral movement through VLANs and ACLs prevents an initial beachhead from escalating into a full domain compromise. Layer-2 port security additionally stops rogue device attachment and MAC flooding attacks.",
 
+    // TODO(puja): verify VLAN numbers, subnets and interface names match your .pkt file
     sampleLabData: {
       title: "Example / Lab Data: Cisco IOS Port Security & ACL Configuration",
       type: "terminal-log",
-      code: `! Hardening Access Switch Ports with Port Security
+      code: `! Hardening access ports with port security
 Switch(config)# interface range FastEthernet 0/1 - 10
 Switch(config-if-range)# switchport mode access
 Switch(config-if-range)# switchport access vlan 10
@@ -394,12 +404,16 @@ Switch(config-if-range)# switchport port-security maximum 1
 Switch(config-if-range)# switchport port-security mac-address sticky
 Switch(config-if-range)# switchport port-security violation shutdown
 
-! Extended ACL Restricting Inter-VLAN Access to Server Subnet
-Router(config)# ip access-list extended BLOCK_GUEST_TO_INTERNAL
+! Extended ACL: Guest VLAN 30 may browse the web but not reach internal VLANs 10 and 20
+Router(config)# ip access-list extended GUEST_IN
 Router(config-ext-nacl)# deny ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255
+Router(config-ext-nacl)# deny ip 192.168.30.0 0.0.0.255 192.168.20.0 0.0.0.255
+Router(config-ext-nacl)# permit udp 192.168.30.0 0.0.0.255 any eq 53
 Router(config-ext-nacl)# permit tcp 192.168.30.0 0.0.0.255 any eq 80
 Router(config-ext-nacl)# permit tcp 192.168.30.0 0.0.0.255 any eq 443
-Router(config-ext-nacl)# deny ip any any log`
+Router(config-ext-nacl)# deny ip any any log
+Router(config)# interface GigabitEthernet0/0.30
+Router(config-subif)# ip access-group GUEST_IN in`
     },
 
     whatILearned: [

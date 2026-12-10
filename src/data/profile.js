@@ -10,16 +10,8 @@ export const personalInfo = {
   linkedin: "https://www.linkedin.com/in/puja-bhatt-927011358",
   
   heroSummary:
-    "Computer Engineering student building practical experience in security monitoring, network analysis, log investigation, and web security.",
+    "Computer Engineering student who writes Wazuh detection rules, dissects packet captures, and investigates Linux authentication logs in hands-on labs.",
   
-  careerDirection: [
-    { stage: "Computer Engineering", status: "completed" },
-    { stage: "Cybersecurity Fundamentals", status: "completed" },
-    { stage: "Security Operations / SOC", status: "current" },
-    { stage: "Network Security", status: "target" },
-    { stage: "AI Security", status: "future" },
-  ],
-
   primaryTarget:
     "Cybersecurity / SOC Analyst internships and entry-level security operations opportunities.",
 
@@ -81,7 +73,7 @@ export const personalInfo = {
       step: 4,
       title: "Security Monitoring & Wazuh SIEM Lab",
       institution: "SOC Lab Project",
-      description: "Configured multi-node Wazuh manager and Windows agents on VirtualBox, created custom XML detection rules, and analyzed authentication alerts.",
+      description: "Configured a Wazuh manager and a Windows 10 agent on VirtualBox, created a custom XML detection rule, and analyzed authentication alerts.",
       tags: ["Wazuh Manager", "Custom Rules", "SIEM", "Brute Force Detection"],
       status: "completed"
     },
@@ -93,6 +85,7 @@ export const personalInfo = {
       tags: ["Raw Sockets", "Scapy", "VLANs", "802.1Q", "ACLs"],
       status: "completed"
     },
+    // TODO(puja): state whether NitiShield was solo or a team project and your specific role
     {
       step: 6,
       title: "Web Security & Vulnerability Assessment",
@@ -103,6 +96,14 @@ export const personalInfo = {
     },
     {
       step: 7,
+      title: "Virtual SOC Analyst Trainee Program",
+      institution: "TechBiz Academy (Remote)",
+      description: "Completed a simulation-based program (Aug–Sep 2026) covering alert triage, authentication analysis, log correlation and structured incident reporting.",
+      tags: ["Alert Triage", "Log Correlation", "Incident Reporting"],
+      status: "completed"
+    },
+    {
+      step: 8,
       title: "SOC Internship & Entry-Level Role",
       institution: "Primary Immediate Target",
       description: "Actively seeking a SOC Analyst trainee or internship opportunity to apply alert analysis, log triage, and defensive operations in a production environment.",
@@ -110,7 +111,7 @@ export const personalInfo = {
       status: "current"
     },
     {
-      step: 8,
+      step: 9,
       title: "Advanced Network Security & Threat Hunting",
       institution: "Upcoming Specialization",
       description: "Deep dive into network forensics, Zeek/Suricata IDS/IPS deployments, advanced packet dissection, and perimeter defense strategies.",
@@ -118,7 +119,7 @@ export const personalInfo = {
       status: "future"
     },
     {
-      step: 9,
+      step: 10,
       title: "AI Security & Adversarial Defense",
       institution: "Long-term Research Direction",
       description: "Exploring machine learning security, prompt injection defenses, model telemetry monitoring, and AI-augmented security operations.",

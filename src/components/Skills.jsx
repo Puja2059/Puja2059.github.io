@@ -89,11 +89,6 @@ export const Skills = () => {
 
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-slate-800/60 flex items-center justify-between text-[11px] font-mono text-slate-400">
-                  <span>Domain verified</span>
-                  <span className="text-emerald-400">● Practical Ready</span>
-                </div>
-
               </div>
             );
           })}
