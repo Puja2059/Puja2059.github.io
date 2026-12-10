@@ -56,7 +56,7 @@ export const Projects = () => {
                   : 'bg-slate-900 text-slate-400 border border-slate-800 hover:text-slate-200 hover:border-slate-700'
               }`}
             >
-              {cat === 'ALL' ? 'All Projects (5)' : cat.split('&')[0].trim()}
+              {cat === 'ALL' ? `All Projects (${projects.length})` : cat.split('&')[0].trim()}
             </button>
           ))}
         </div>

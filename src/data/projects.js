@@ -150,6 +150,74 @@ Rule Match: Rule 100100 fired (Level 10) -> Alert sent to Wazuh Dashboard`
   },
 
   {
+    id: "juice-shop-pentest",
+    title: "OWASP Juice Shop – Web Application Penetration Test",
+    shortDescription:
+      "Conducted an authorized end-to-end penetration test against OWASP Juice Shop in an isolated Kali Linux and Docker lab, confirming 4 vulnerabilities across OWASP Top 10 categories including SQL Injection auth bypass, DOM-based XSS, IDOR, and security misconfigurations.",
+    category: "Web Security & Vulnerability Assessment",
+    status: "Completed Lab",
+    github: "https://github.com/Puja2059/juice-shop-pentest",
+    githubLabel: "Puja2059/juice-shop-pentest",
+    technologies: ["OWASP Juice Shop", "Burp Suite Community", "OWASP ZAP", "Nmap", "Kali Linux", "Docker", "OWASP Top 10"],
+
+    problemObjective:
+      "Practice the complete penetration testing workflow — scoping, reconnaissance, application mapping, exploitation, and structured reporting — against a realistic modern web application (OWASP Juice Shop) following the OWASP Top 10 (2021) and OWASP Web Security Testing Guide in an isolated local environment.",
+
+    environmentArchitecture:
+      "Kali Linux attacker VM targeting a self-hosted OWASP Juice Shop container running in Docker bound exclusively to localhost (127.0.0.1:3000), evaluated with Nmap 7.98, Burp Suite Community Edition, and OWASP ZAP.",
+
+    architectureFlow: [
+      { step: "Scope & Lab Setup", detail: "Defined rules of engagement and launched OWASP Juice Shop Docker container on 127.0.0.1:3000" },
+      { step: "Recon & App Mapping", detail: "Fingerprinted port 3000 with Nmap and mapped REST endpoints via Burp Suite HTTP history & site map" },
+      { step: "SQLi Auth Bypass", detail: "Exploited unsanitized SQL in POST /rest/user/login (' OR 1=1--) to obtain an admin JWT session" },
+      { step: "DOM XSS & IDOR", detail: "Confirmed client-side XSS in search (#/search?q=) and horizontal IDOR on GET /rest/basket/{id}" },
+      { step: "Header & Config Audit", detail: "Identified wildcard CORS (Access-Control-Allow-Origin: *), missing CSP, and unauthenticated admin endpoints" },
+      { step: "Reporting & Remediation", detail: "Documented PoCs, risk ratings (1 Critical, 2 High, 1 Medium), and parameterized/RBAC remediations" }
+    ],
+
+    whatIImplemented: [
+      "Defined formal engagement scope, in-scope REST APIs (/rest/ and /api/), and rules of engagement against a self-hosted Docker instance.",
+      "Conducted port/service reconnaissance with Nmap (-sV -p 3000) and mapped application endpoints using Burp Suite Community and OWASP ZAP.",
+      "Exploited Critical SQL Injection in POST /rest/user/login using `' OR 1=1--` to bypass authentication and obtain a valid JWT for `admin@juice-sh.op`.",
+      "Confirmed High-severity DOM-Based XSS in the Angular search feature (`#/search?q=`) using an `<iframe src=\"javascript:alert(...)\">` payload executed client-side.",
+      "Exploited High-severity Broken Access Control (IDOR) on `GET /rest/basket/{id}` to retrieve another user's basket contents (`UserId: 1`) without ownership verification.",
+      "Identified Medium-severity misconfigurations including wildcard CORS (`Access-Control-Allow-Origin: *`), missing Content-Security-Policy header, and unauthenticated `/rest/admin/application-version` and `application-configuration` endpoints.",
+      "Compiled per-finding markdown dossiers with HTTP request/response screenshots and a final penetration test report with remediation guidance."
+    ],
+
+    securityRelevance:
+      "Understanding offensive web exploitation directly sharpens defensive engineering and SOC triage. Observing how SQL injection authentication bypasses, DOM-based XSS payloads, and IDOR flaws manifest in HTTP requests, JWT issuance, and response headers enables defenders to tune WAF/SIEM detections and enforce proper server-side authorization and security headers.",
+
+    sampleLabData: {
+      title: "Example / Lab Data: Engagement Recon & Confirmed Findings Summary",
+      type: "terminal-log",
+      code: `[RECON - Nmap 7.98 & HTTP Headers on 127.0.0.1:3000]
+PORT     STATE SERVICE
+3000/tcp open  OWASP Juice Shop (Docker bound to localhost)
+Observed Headers: Access-Control-Allow-Origin: * | Missing: Content-Security-Policy
+Unauthenticated Endpoints: GET /rest/admin/application-version, /rest/admin/application-configuration
+
+[CONFIRMED FINDINGS - OWASP Top 10 (2021)]
+1. [CRITICAL | A03:2021] SQL Injection Auth Bypass (POST /rest/user/login)
+   Payload: ' OR 1=1--  ->  HTTP 200 JWT returned for admin@juice-sh.op
+2. [HIGH     | A03:2021] DOM-Based XSS in Search (#/search?q=)
+   Payload: <iframe src="javascript:alert('xss')">  ->  Client-side execution in DOM
+3. [HIGH     | A01:2021] Broken Access Control / IDOR (GET /rest/basket/{id})
+   Action: Modified numeric basket ID (/rest/basket/1)  ->  HTTP 200 returned UserId: 1 basket
+4. [MEDIUM   | A05:2021] Wildcard CORS (*), Missing CSP, Unauthenticated Admin Metadata`
+    },
+
+    whatILearned: [
+      "Pentest Lifecycle: Executing an engagement end-to-end from formal scoping and recon to PoC documentation and executive reporting.",
+      "Authentication & SQLi: How unsanitized string-concatenated login queries lead to complete administrative account takeover.",
+      "Client-Side DOM Sinks: Why SPA URL fragments require safe framework binding and a strict Content-Security-Policy.",
+      "Object-Level Authorization: Why sequential numeric IDs on REST endpoints must enforce server-side user ownership checks.",
+      "HTTP Proxy Analysis: Intercepting, filtering, and replaying API requests in Burp Suite Repeater and OWASP ZAP.",
+      "Actionable Remediation: Translating exploited flaws into parameterized queries, CORS allowlists, and RBAC enforcement."
+    ]
+  },
+
+  {
     id: "linux-log-forensics",
     title: "Linux Security Telemetry & Log Forensics Lab",
     shortDescription:
