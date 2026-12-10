@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Terminal, ExternalLink, Download, Mail } from 'lucide-react';
+import { Menu, X, Download, Mail } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
 import { personalInfo } from '../data/profile';
 

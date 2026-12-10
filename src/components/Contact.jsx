@@ -5,7 +5,6 @@ import {
   Check, 
   Send, 
   MapPin, 
-  Shield, 
   Terminal, 
   ExternalLink 
 } from 'lucide-react';

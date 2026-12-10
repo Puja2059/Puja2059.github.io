@@ -8,8 +8,7 @@ import {
   Compass, 
   Terminal, 
   CheckCircle,
-  Clock,
-  Sparkles
+  Clock
 } from 'lucide-react';
 import { personalInfo } from '../data/profile';
 
@@ -170,7 +169,6 @@ export const About = () => {
             {personalInfo.journeyTimeline.map((item) => {
               const isCompleted = item.status === 'completed';
               const isCurrent = item.status === 'current';
-              const isFuture = item.status === 'future';
 
               return (
                 <div key={item.step} className="relative group">

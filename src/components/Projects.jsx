@@ -1,15 +1,7 @@
 import React, { useState } from 'react';
 import { 
-  Shield, 
-  Terminal, 
   ExternalLink, 
-  ArrowRight, 
-  Layers, 
   CheckCircle2, 
-  Lock, 
-  Network,
-  Cpu,
-  Search,
   Maximize2
 } from 'lucide-react';
 import { Github } from './Icons';

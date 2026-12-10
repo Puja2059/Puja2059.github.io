@@ -5,13 +5,7 @@ import {
   Terminal, 
   Shield, 
   CheckCircle2, 
-  Layers, 
-  ArrowRight, 
-  Lock, 
-  Cpu, 
-  FileCode, 
-  BookOpen,
-  AlertCircle
+  Lock
 } from 'lucide-react';
 import { Github } from './Icons';
 

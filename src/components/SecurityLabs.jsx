@@ -6,10 +6,7 @@ import {
   Cpu, 
   Radio, 
   Layers, 
-  Eye, 
-  CheckCircle2, 
-  Flame,
-  ArrowUpRight 
+  Eye 
 } from 'lucide-react';
 import { handsOnLabs } from '../data/labs';
 

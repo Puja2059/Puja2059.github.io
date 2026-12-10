@@ -6,13 +6,9 @@ import {
   Download, 
   Mail, 
   CheckCircle2, 
-  Cpu, 
   Network, 
-  Search, 
-  AlertTriangle,
-  Radio,
-  Lock,
-  Layers
+  Search,
+  Lock
 } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
 import { personalInfo } from '../data/profile';

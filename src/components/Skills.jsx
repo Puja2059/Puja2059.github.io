@@ -5,9 +5,7 @@ import {
   Globe, 
   Terminal, 
   Code, 
-  Wrench, 
-  CheckCircle2,
-  Cpu
+  Wrench 
 } from 'lucide-react';
 import { skillCategories } from '../data/skills';
 

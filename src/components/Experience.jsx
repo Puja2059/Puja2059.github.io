@@ -1,13 +1,9 @@
 import React from 'react';
 import { 
-  Briefcase, 
   Calendar, 
   MapPin, 
   CheckCircle2, 
-  Shield, 
-  Terminal, 
-  FileText,
-  AlertCircle 
+  Shield 
 } from 'lucide-react';
 import { experiences } from '../data/experience';
 
